@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Website Packages & Pricing | Designly Nepal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0b0b;--panel:#151515;--gold:#d5ad65;--white:#f5f2eb;--muted:#aaa69d;--line:rgba(255,255,255,.13);--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:2.5px}
+    .brand-mark{width:31px;height:31px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:20px "Playfair Display",serif}
+    .brand-name span{color:var(--gold)}
+    nav{display:flex;align-items:center;gap:28px}
+    nav a{font-size:11px;letter-spacing:1.4px;color:#d6d1c8;transition:color .2s}
+    nav a:hover{color:var(--gold)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:1.1px;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--gold);color:#111}
+    .menu{display:none;background:none;border:1px solid var(--line);color:var(--white);font-size:22px;width:43px;height:41px}
+    .page-intro{padding:83px 0 48px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(213,173,101,.13),transparent 58%)}
+    .kicker{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2.5px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:500 clamp(39px,6vw,65px)/1.15 "Playfair Display",Georgia,serif;margin:13px 0}
+    .intro-copy{color:var(--muted);font-size:15px;max-width:650px;margin:0 auto}
+    .pricing{padding:22px 0 92px}
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+    .price-card{position:relative;background:linear-gradient(155deg,#191919,#0e0e0e);padding:34px 29px 29px;border:1px solid #343434;border-radius:10px;display:flex;flex-direction:column;min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .price-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 45px #0008}
+    .price-card.featured{border-color:var(--gold);background:linear-gradient(155deg,#242016,#101010 72%);box-shadow:0 12px 36px #0006}
+    .tag{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:1.8px;margin-bottom:13px}
+    h2{font-size:22px;line-height:1.25;margin:0 0 10px}
+    .price{color:var(--gold);font:600 clamp(27px,2.5vw,34px) "Playfair Display",Georgia,serif;margin:3px 0 14px;white-space:nowrap}
+    .description{color:var(--muted);font-size:13px;line-height:1.8;min-height:72px;margin-bottom:18px}
+    ul{list-style:none;padding:0;margin:0 0 28px;flex-grow:1}
+    li{color:#e7e4dd;padding:10px 0;border-bottom:1px solid #ffffff18;font-size:13px}
+    li:before{content:"✓";color:var(--gold);margin-right:10px;font-weight:700}
+    .price-card .btn{width:100%;margin-top:auto}
+    .featured .btn{background:var(--gold);color:#111}
+    .pricing-note{max-width:1120px;margin:26px auto 0;padding:17px 20px;text-align:center;color:var(--gold);background:#d5ad6510;border:1px solid #d5ad6540;border-radius:8px;font-size:13px}
+    footer{background:#080808;border-top:1px solid var(--line);padding:35px 0 20px}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .footer-contact{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+    .footer-contact a:hover{color:var(--gold)}
+    .copyright{border-top:1px solid var(--line);margin-top:25px;padding-top:17px;color:#827e76;font-size:11px;text-align:center}
+    @media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{grid-column:1/-1}}
+    @media(max-width:680px){
+      .container{width:calc(100% - 34px)}.nav{height:68px}.menu{display:block}
+      nav{display:none;position:absolute;top:68px;left:0;right:0;background:#0b0b0b;border-bottom:1px solid var(--line);padding:15px 22px 22px;flex-direction:column;align-items:stretch;gap:0}
+      nav.open{display:flex}nav a{padding:12px 2px;border-bottom:1px solid var(--line)}
+      nav .nav-cta{margin-top:12px;text-align:center}
+      .page-intro{padding:65px 0 35px}.pricing{padding:15px 0 65px}
+      .pricing-grid{grid-template-columns:1fr;gap:16px}.featured{grid-column:auto}
+      .price-card{padding:28px 24px}.description{min-height:0}
+      .footer-row{align-items:flex-start;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Designly Nepal home">
+      <span class="brand-mark">D</span><span class="brand-name">DESIGNLY<span>.</span></span>
+    </a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#services">SERVICES</a>
+      <a href="price.html" aria-current="page">PRICING</a>
+      <a href="index.html#contact">CONTACT</a>
+      <a class="nav-cta" href="https://wa.me/9779810289644?text=Hello%20Designly%20Nepal%2C%20I%20want%20to%20discuss%20a%20website.">GET STARTED ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-intro">
+    <div class="container">
+      <div class="kicker">OUR WEBSITE PACKAGES</div>
+      <h1>Choose Your Website</h1>
+      <p class="intro-copy">Three solutions. One goal. Growing your business online.</p>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="container">
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="tag">PACKAGE 01</div>
+          <h2>Free.NP / BLOG</h2>
+          <div class="price">Rs 25,000/-</div>
+          <p class="description">A simple online presence for individuals, professionals and personal blogs.</p>
+          <ul>
+            <li>Basic Information</li>
+            <li>Services</li>
+            <li>Free Photoshoot</li>
+            <li>Location &amp; Contact</li>
+          </ul>
+          <a class="btn" href="https://wa.me/9779810289644?text=Hello%20Designly%20Nepal%2C%20I%20am%20interested%20in%20the%20.NP%20%2F%20Blog%20package.">GET STARTED →</a>
+        </article>
+
+        <article class="price-card">
+          <div class="tag">PACKAGE 02</div>
+          <h2>STATIC WEBSITE</h2>
+          <div class="price">Rs 35,000/-</div>
+          <p class="description">A professional website to showcase your company, services and products.</p>
+          <ul>
+            <li>Online Store / Showcase</li>
+            <li>Services &amp; Products</li>
+            <li>Free Photoshoot</li>
+            <li>Location &amp; Contact</li>
+          </ul>
+          <a class="btn" href="https://wa.me/9779810289644?text=Hello%20Designly%20Nepal%2C%20I%20am%20interested%20in%20the%20Static%20Website%20package.">GET STARTED →</a>
+        </article>
+
+        <article class="price-card featured">
+          <div class="tag">PACKAGE 03 • BUSINESS</div>
+          <h2>E-COMMERCE</h2>
+          <div class="price">Rs 95,000/-</div>
+          <p class="description">Start selling online with a dedicated shopping experience for your customers.</p>
+          <ul>
+            <li>Online Store</li>
+            <li>Payment Buttons</li>
+            <li>Free Photoshoot</li>
+            <li>Services &amp; Products</li>
+            <li>Location &amp; Contact</li>
+          </ul>
+          <a class="btn" href="https://wa.me/9779810289644?text=Hello%20Designly%20Nepal%2C%20I%20am%20interested%20in%20the%20E-commerce%20package.">GET STARTED →</a>
+        </article>
+      </div>
+      <div class="pricing-note">All packages include a free studio photoshoot for required images.</div>
+    </div>
+  </section>
+<section class="page-intro">
+    <div class="container">
+      <div class="kicker">Designly Nepal</div>
+      <h1>One Time Cost Only</h1>
+        <h1>No Addition Charges | No Annual Recurring Payment </h1>
+          <p class="intro-copy">No Further Payment Required </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="index.html"><span class="brand-mark">D</span><span class="brand-name">DESIGNLY<span>.</span></span></a>
+      <div class="footer-contact">
+        <a href="mailto:designlynepal@gmail.com">designlynepal@gmail.com</a>
+        <a href="https://wa.me/9779810289644">+977 9810289644</a>
+        <span>Kathmandu, Nepal</span>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Designly Nepal. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const menuButton = document.querySelector('.menu');
+  const navigation = document.querySelector('#main-nav');
+  menuButton.addEventListener('click', () => {
+    const opened = navigation.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(opened));
+    menuButton.setAttribute('aria-label', opened ? 'Close menu' : 'Open menu');
+    menuButton.textContent = opened ? '×' : '☰';
+  });
+  navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navigation.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open menu');
+    menuButton.textContent = '☰';
+  }));
+</script>
+</body>
+</html>
