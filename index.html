@@ -517,6 +517,149 @@ footer a {display:block;margin:10px 0;}
   section {padding:70px 0;}
   .about-image {min-height:300px;}
 }
+
+/* RESPONSIVE LAYOUT — desktop, tablet and mobile */
+:root { color-scheme: dark; }
+html { scroll-padding-top: 90px; }
+body { min-width: 320px; overflow-x: hidden; }
+img, video, iframe { max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.container { width: min(90%, 1200px); }
+section { scroll-margin-top: 78px; }
+.section-title { overflow-wrap: anywhere; }
+.section-title p { color: var(--gray); }
+.section-title h2 { line-height: 1.2; }
+.section-intro { line-height: 1.75; }
+.nav-links a { padding: 12px 0; }
+.menu-toggle {
+  display: none;
+  width: 46px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid #39342a;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  margin: 5px 0;
+  background: var(--gold);
+  transition: transform .2s ease, opacity .2s ease;
+}
+.price-card, .service-card, .ownership-card { min-width: 0; }
+.price-card .price { white-space: normal; overflow-wrap: anywhere; }
+.price-card .btn { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+.service-card, .ownership-card { height: 100%; }
+.about-image { width: 100%; }
+.buttons .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+.footer-grid > div { min-width: 0; }
+footer a { overflow-wrap: anywhere; }
+#pricing > .section-title { width: min(90%, 1120px); margin: 0 auto 38px; }
+#pricing > .section-title small { display: block; font-size: clamp(12px, 1.4vw, 16px); }
+#pricing > .section-title h2 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4.5vw, 48px); font-weight: 400; }
+#pricing > .section-title p { font-size: clamp(14px, 1.7vw, 18px); }
+#pricing > .section-title:last-child { margin: 35px auto 0; }
+#pricing > .section-title:last-child h2 { font-family: 'DM Sans', sans-serif; font-size: clamp(17px, 2vw, 23px); font-weight: 600; color: var(--gold); }
+
+@media (max-width: 1024px) {
+  .container { width: min(92%, 900px); }
+  .about-grid { gap: 38px; }
+  .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .price-card.featured { grid-column: auto; }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; }
+  .hero { min-height: 590px; }
+}
+
+@media (max-width: 768px) {
+  html { scroll-padding-top: 72px; }
+  header { position: sticky; }
+  nav { min-height: 68px; position: relative; }
+  .logo { font-size: 22px; }
+  .menu-toggle { display: block; flex: 0 0 auto; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1px);
+    left: -4.35%;
+    right: -4.35%;
+    z-index: 120;
+    padding: 10px 4.35% 18px;
+    background: #090909;
+    border-bottom: 1px solid #34302a;
+    box-shadow: 0 18px 25px #0009;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    font-size: 13px;
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { padding: 14px 4px; border-bottom: 1px solid #ffffff12; }
+  .hero { min-height: 0; }
+  .hero-content { padding: 88px 0 82px; }
+  .hero h1 { font-size: clamp(39px, 10vw, 66px); }
+  .hero p { font-size: 15px; margin: 22px 0 26px; }
+  .eyebrow { letter-spacing: 2.5px; line-height: 1.6; }
+  .trust { padding: 10px 0; }
+  .trust-grid { grid-template-columns: 1fr; gap: 0; text-align: left; }
+  .trust-item { padding: 14px 4px; border-bottom: 1px solid #ffffff12; }
+  .trust-item:last-child { border-bottom: 0; }
+  .trust-item span { margin-top: 2px; }
+  section { padding: 66px 0; }
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-image { min-height: clamp(220px, 58vw, 360px); }
+  .section-title { font-size: clamp(31px, 8vw, 43px); text-align: left; }
+  .section-intro { margin-bottom: 32px; }
+  .pricing-grid { grid-template-columns: 1fr; gap: 16px; width: min(90%, 560px); }
+  .price-card, .price-card.featured { padding: 27px 23px; }
+  .price-card .description { min-height: 0; }
+  .service-grid, .ownership-grid { grid-template-columns: 1fr; gap: 15px; }
+  .service-card, .ownership-card { padding: 27px 23px; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  .cta h2 { font-size: clamp(36px, 9vw, 55px); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 22px; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .container { width: 90%; }
+  .hero-content { padding: 72px 0 68px; }
+  .hero h1 { font-size: clamp(36px, 10.5vw, 48px); }
+  .hero p { font-size: 14px; }
+  .buttons { flex-direction: column; align-items: stretch; gap: 11px; }
+  .buttons .btn { width: 100%; text-align: center; padding: 14px 16px; }
+  .trust-item { font-size: 12px; }
+  section { padding: 54px 0; }
+  .section-title { font-size: 32px; }
+  .price-card, .price-card.featured { padding: 25px 20px; }
+  .price-card .price { font-size: 30px; }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-item { padding-top: 15px; }
+  .cta p { font-size: 14px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+  .footer-grid > div:first-child { grid-column: auto; }
+  footer { padding-top: 42px; }
+  .copyright { line-height: 1.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 </style>
 </head>
 
@@ -524,10 +667,15 @@ footer a {display:block;margin:10px 0;}
 
 <header>
 <div class="container">
-<nav>
-  <a href="#" class="logo">DESIGNLY<span>.</span></a>
+<nav aria-label="Main navigation">
+  <a href="#home" class="logo" aria-label="Designly Nepal home">DESIGNLY<span>.</span></a>
 
-  <div class="nav-links">
+  <button class="menu-toggle" type="button" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="primary-navigation">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-links" id="primary-navigation">
     <a href="#about">ABOUT</a>
     <a href="#services">SERVICES</a>
     <a href="/price/">PRICING</a>
@@ -872,7 +1020,7 @@ Let's turn your vision into a digital reality.
 <a href="https://wa.me/9779810289644" class="btn btn-gold">
 CONTACT US ON WHATSAPP ↗
 </a>
-<a href="mailto: designlynepal@gmail.com" class="btn btn-outline">
+<a href="mailto:designlynepal@gmail.com" class="btn btn-outline">
 SEND AN EMAIL
 </a>
 </div>
@@ -907,7 +1055,7 @@ startups and businesses in Nepal.
 <div>
 <h4>GET IN TOUCH</h4>
 <a href="#contact">Kathmandu, Nepal</a>
-<a href="mailto: designlynepal@gmail.com">Email Us</a>
+<a href="mailto:designlynepal@gmail.com">Email Us</a>
 <a href="https://wa.me/9779810289644">WhatsApp</a>
 </div>
 
@@ -921,6 +1069,39 @@ Build Your Own Website With Us.
 
 </div>
 </footer>
+
+
+<script>
+(() => {
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('#primary-navigation');
+  if (!toggle || !menu) return;
+
+  const closeMenu = () => {
+    menu.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+  };
+
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    menu.classList.toggle('is-open', !isOpen);
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+  });
+
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+})();
+</script>
 
 </body>
 </html>
