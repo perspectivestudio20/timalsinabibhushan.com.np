@@ -1,1 +1,402 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing | Bibhushan Timalsina Photography</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #101010;
+    --card: #191919;
+    --gold: #c6a46a;
+    --white: #f7f5f0;
+    --muted: #aaa49a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+/* HERO */
+.hero {
+    padding: 110px 20px 75px;
+    text-align: center;
+    background:
+    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.9)),
+    url('images/pricing-banner.jpg') center/cover no-repeat;
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #c4c0b8;
+    max-width: 550px;
+    margin: auto;
+    font-size: 15px;
+}
+
+/* MAIN */
+.container {
+    max-width: 1150px;
+    width: 90%;
+    margin: auto;
+    padding: 75px 0 100px;
+}
+
+.section {
+    margin-bottom: 85px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* PRICING GRID */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.price-card {
+    background: var(--card);
+    border: 1px solid #302d28;
+    padding: 32px 25px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .3s ease;
+}
+
+.price-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.price-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 600;
+    margin-top: 30px;
+}
+
+.price small {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* WEDDING */
+.wedding-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.wedding-grid .price-card {
+    min-height: 240px;
+}
+
+/* VIDEO */
+.video-card {
+    background:
+    linear-gradient(120deg, #242018, #171717);
+    border: 1px solid #54452e;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.video-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.video-card .price {
+    font-size: 34px;
+}
+
+.video-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* CTA */
+.cta {
+    text-align: center;
+    padding: 65px 20px;
+    border-top: 1px solid #292929;
+    background: #151515;
+}
+
+.cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 500;
+}
+
+.cta p {
+    color: var(--muted);
+    margin: 12px 0 25px;
+}
+
+.cta a {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--gold);
+    color: #111;
+    padding: 13px 32px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.cta a:hover {
+    background: #e0c18a;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 15px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    border-top: 1px solid #292929;
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 580px) {
+    .hero {
+        padding: 85px 18px 60px;
+    }
+
+    .container {
+        width: 90%;
+        padding: 55px 0 65px;
+    }
+
+    .section {
+        margin-bottom: 65px;
+    }
+
+    .pricing-grid,
+    .wedding-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .price-card {
+        padding: 25px 22px;
+        min-height: 175px;
+    }
+
+    .wedding-grid .price-card {
+        min-height: 190px;
+    }
+
+    .price {
+        margin-top: 20px;
+    }
+
+    .video-card {
+        padding: 35px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="eyebrow">Price & Services</div>
+    <h1>Our Pricing</h1>
+    <p>
+        Thoughtfully crafted photography experiences.
+        Every frame tells a story, every moment deserves to be remembered.
+    </p>
+</header>
+
+<main class="container">
+
+    <!-- MODELLING -->
+    <section class="section">
+        <div class="section-heading">
+            <span>01 / Photography</span>
+            <h2>Modelling</h2>
+            <p>Professional portraits, portfolios and collaborations.</p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <div class="price-card">
+                <h3>Portfolio / Com-card / Digital Profile</h3>
+                <div class="price">Rs 15,000/-</div>
+            </div>
+
+            <div class="price-card">
+                <h3>Personal Photo Shoot / Boudoir Photography</h3>
+                <div class="price">Rs 20,000/-</div>
+            </div>
+
+            <div class="price-card">
+                <h3>Commercial Collaboration</h3>
+                <div class="price">Rs 35,000/-</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="section">
+        <div class="section-heading">
+            <span>02 / Celebrations</span>
+            <h2>Occasion & Events</h2>
+            <p>Capturing meaningful moments and unforgettable celebrations.</p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <div class="price-card">
+                <h3>Four Hour Coverages</h3>
+                 <h3>(Photography)</h3>
+                <div>
+                    <div class="price">Rs 35,000/-</div>
+                    <div class="note">Additional hours charged separately.</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WEDDING -->
+    <section class="section">
+        <div class="section-heading">
+            <span>03 / Your Story</span>
+            <h2>Wedding Photography</h2>
+            <p>Preserving the emotions, details and memories of your special day.</p>
+            <p>Video & Photography </p>
+        </div>
+
+        <div class="wedding-grid">
+
+            <div class="price-card">
+                <h3>Single Day Photography</h3>
+                <div class="price">Rs 75,000/-</div>
+            </div>
+
+            <div class="price-card">
+                <h3>Multi Day Photography</h3>
+                <div>
+                    <div class="price">Rs 1,30,000/-</div>
+                    <div class="note">Pre-Wedding · Wedding · Post-Wedding</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="section">
+        <div class="section-heading">
+            <span>04 / Motion & Stories</span>
+            <h2>Videography</h2>
+            <p>Bringing your moments to life through motion.</p>
+        </div>
+
+        <div class="video-card">
+            <h3>Video Coverage</h3>
+            <div class="price">From Rs 35,000/-</div>
+            <p>Single Coverage</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Let's Create Something Beautiful</h2>
+    <p>Have a project or an upcoming event? Let's discuss your vision.</p>
+    <a href="https://wa.me/9779823483302">GET IN TOUCH</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Bibhushan Timalsina Photography. All Rights Reserved.
+</footer>
+
+</body>
+</html>
+
